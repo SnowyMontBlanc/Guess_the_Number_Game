@@ -1,24 +1,31 @@
 import random
 
-result_number = random.randint(1,5)
-print("1 から 5 までの数字を当ててください。")
-print("result_number:", result_number)
-input_count = 0
+MIN_NUMBER = 1
+MAX_NUMBER = 100
+
+answer = random.randint(MIN_NUMBER, MAX_NUMBER)
+print(f"{MIN_NUMBER} から {MAX_NUMBER} までの数字を当ててください。")
+attempts = 0
 
 while True:
     try:
-        input_number = int(input("入力してください:"))
-        input_count += 1
-    except ValueError as e:
-        print(f"変換エラー: {e}")
+        guess = int(input("入力してください:"))
+    except (ValueError):
+        print("整数を入力してください")
+    except (KeyboardInterrupt, EOFError):
+        print("数字あてゲームを終了します。")
+        break
     else:
-        if input_number == result_number:
-            print(f"正解！ {input_count} 回で当てました")
+        if not MIN_NUMBER <= guess <= MAX_NUMBER:
+            print(f"範囲外の数字です。")
+            continue
+        attempts += 1
+        if guess > answer:
+            print("もっと小さい数字です")
+        elif guess < answer:
+            print("もっと大きい数字です")
+        else:
+            print(f"正解！ {attempts} 回で当てました")
             break
 
-        if input_number > result_number:
-            print("もっと小さい数字です")
-
-        if input_number < result_number:
-            print("もっと大きい数字です")
 
