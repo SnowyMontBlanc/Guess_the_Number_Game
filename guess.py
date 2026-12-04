@@ -10,14 +10,14 @@ attempts = 0
 while True:
     try:
         guess = int(input("入力してください:"))
-    except (ValueError):
+    except ValueError:
         print("整数を入力してください")
     except (KeyboardInterrupt, EOFError):
         print("数字あてゲームを終了します。")
         break
     else:
         if not MIN_NUMBER <= guess <= MAX_NUMBER:
-            print(f"範囲外の数字です。")
+            print(f"範囲外の数字です。{MIN_NUMBER} から {MAX_NUMBER} までの整数を入力してください。")
             continue
         attempts += 1
         if guess > answer:
